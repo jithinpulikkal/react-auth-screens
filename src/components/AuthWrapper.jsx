@@ -5,9 +5,13 @@ import SlidingPanel from './SlidingPanel';
 
 const AuthWrapper = () => {
     const [isPanelActive, setIsPanelActive] = useState(false);
+    const [isSwapped, setIsSwapped] = useState(false);
 
     const handleToggle = (active) => {
         setIsPanelActive(active);
+        setTimeout(() => {
+            setIsSwapped(active);
+        }, 20);
     };
 
     return (
@@ -23,8 +27,9 @@ const AuthWrapper = () => {
                 form-container sign-up-container 
                 absolute top-0 left-0 h-full w-full md:w-1/2 
                 transition-all duration-1000 ease-in-out
-                ${isPanelActive 
-                    ? 'translate-x-full opacity-100 z-[5] animate-show block pointer-events-auto' 
+                ${isPanelActive ? 'translate-x-full' : ''}
+                ${isSwapped
+                    ? 'opacity-100 z-[5] block pointer-events-auto'
                     : 'opacity-0 z-[1] hidden md:block pointer-events-none'}
             `}>
                 <SignUpForm onToggle={() => handleToggle(false)} />
@@ -35,7 +40,8 @@ const AuthWrapper = () => {
                 form-container sign-in-container 
                 absolute top-0 left-0 h-full w-full md:w-1/2 z-[2] 
                 transition-all duration-1000 ease-in-out
-                ${isPanelActive ? 'translate-x-full pointer-events-none' : 'pointer-events-auto'}
+                ${isPanelActive ? 'translate-x-full' : ''}
+                ${isSwapped ? 'pointer-events-none' : 'pointer-events-auto'}
             `}>
                 <SignInForm onToggle={() => handleToggle(true)} />
             </div>
