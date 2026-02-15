@@ -8,7 +8,7 @@ function App() {
         min-h-screen 
         flex flex-col 
         items-center justify-center 
-        bg-gradient-to-br from-gray-50 to-gray-100 
+        bg-gradient-to-r from-gray-600 to-gray-900
         font-poppins 
         p-5 sm:p-6 md:p-8
       "
